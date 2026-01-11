@@ -16,6 +16,7 @@ function App() {
   const [selectedStyle, setSelectedStyle] = useState(null);
 
   const startFlow = () => {
+    setCapturedImages([]); // Clear previous session images when starting new
     setCurrentView('layout-selection');
   };
 
@@ -35,7 +36,7 @@ function App() {
   };
 
   const resetBooth = () => {
-    setCapturedImages([]);
+    // Don't clear images here so they can be shown on dashboard
     setCurrentView('landing');
   };
 
@@ -49,6 +50,7 @@ function App() {
         <LandingPage
           onStart={startFlow}
           onNavigate={(page) => setCurrentView(page)}
+          recentPhotos={capturedImages}
         />
       )}
 
